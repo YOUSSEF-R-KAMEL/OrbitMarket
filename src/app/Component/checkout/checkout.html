@@ -1,0 +1,61 @@
+<div class="card flex justify-content-center">
+
+    <p-stepper>
+
+        <p-stepperPanel header="Shipping Address">
+
+            <ng-template
+                pTemplate="content"
+                let-nextCallback="nextCallback">
+
+                <div class="flex pt-4 justify-content-end">
+
+                    <p-button
+                        label="Next"
+                        icon="pi pi-arrow-right"
+                        iconPos="right"
+                        (onClick)="nextCallback.emit()">
+                    </p-button>
+
+                </div>
+
+            </ng-template>
+
+        </p-stepperPanel>
+
+        <p-stepperPanel header="Payment">
+
+            <ng-template
+                pTemplate="content"
+                let-prevCallback="prevCallback">
+
+                <div
+                    id="card-element"
+                    class="p-3 border-1 border-round surface-border mb-3">
+                </div>
+
+                <div class="flex pt-4 justify-content-between">
+
+                    <p-button
+                        label="Back"
+                        icon="pi pi-arrow-left"
+                        (onClick)="prevCallback.emit()">
+                    </p-button>
+
+                    <p-button
+                        label="Pay Now"
+                        icon="pi pi-check"
+                        severity="success"
+                        [loading]="loading()"
+                        (onClick)="processPayment()">
+                    </p-button>
+
+                </div>
+
+            </ng-template>
+
+        </p-stepperPanel>
+
+    </p-stepper>
+
+</div>

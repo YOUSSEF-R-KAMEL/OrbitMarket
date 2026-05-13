@@ -1,0 +1,119 @@
+<div class="home-page">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Modern Shopping Experience</h1>
+
+      <p>
+        Discover amazing products with fast delivery and premium quality.
+      </p>
+
+      <div class="hero-buttons">
+        <p-button
+          label="Shop Now"
+          icon="pi pi-shopping-cart">
+        </p-button>
+
+        <p-button
+          label="Explore"
+          severity="secondary"
+          outlined="true">
+        </p-button>
+      </div>
+    </div>
+
+    <div class="hero-image">
+      <img
+        src="https://images.unsplash.com/photo-1523275335684-37898b6baf30"
+        alt="hero">
+    </div>
+  </section>
+
+  <!-- CATEGORIES -->
+  <section class="section">
+    <div class="section-header">
+      <h2>Shop by Category</h2>
+    </div>
+
+    <div class="categories-grid">
+      <div
+        class="category-card"
+        *ngFor="let category of categories">
+
+        <div
+          class="icon-box"
+          [style.background]="category.color">
+
+          <i [class]="category.icon"></i>
+        </div>
+
+        <h3>{{ category.name }}</h3>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED PRODUCTS -->
+  <section class="section">
+    <div class="section-header">
+      <h2>Featured Products</h2>
+    </div>
+
+    <p-carousel
+      [value]="featuredProducts"
+      [numVisible]="4"
+      [numScroll]="1"
+      [responsiveOptions]="responsiveOptions"
+      [circular]="true"
+      [autoplayInterval]="3000">
+
+      <ng-template let-product pTemplate="item">
+
+        <div class="product-wrapper">
+          <p-card>
+
+            <img
+              class="product-image"
+              [src]="product.image"
+              [alt]="product.name">
+
+            <div class="product-content">
+              <h3>{{ product.name }}</h3>
+
+              <p-tag
+                severity="success"
+                [value]="'$' + product.price">
+              </p-tag>
+
+              <button
+                pButton
+                type="button"
+                label="Add to Cart"
+                icon="pi pi-shopping-cart"
+                class="w-full mt-3">
+              </button>
+            </div>
+
+          </p-card>
+        </div>
+
+      </ng-template>
+
+    </p-carousel>
+  </section>
+
+  <!-- PROMO -->
+  <section class="promo">
+    <div>
+      <h2>Summer Sale</h2>
+      <p>Up to 50% OFF on selected items.</p>
+    </div>
+
+    <button
+      pButton
+      label="View Deals"
+      icon="pi pi-bolt">
+    </button>
+  </section>
+
+</div>

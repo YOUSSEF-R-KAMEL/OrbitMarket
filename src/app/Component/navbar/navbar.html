@@ -1,0 +1,25 @@
+<header>
+  <p-menubar [model]="navItems">
+    <ng-template pTemplate="start">
+      <div class="container flex align-items-center gap-2 mr-4">
+        <i class="pi pi-shopping-cart text-primary text-3xl"></i>
+        <span class="text-xl font-bold">
+          Orbit<span class="text-primary">Market</span>
+        </span>
+      </div>
+    </ng-template>
+
+    <ng-template pTemplate="end">
+      <div class="flex align-items-center gap-3">
+
+        <p-button label="Login" icon="pi pi-user" [text]="true" routerLink="/account/login">
+        </p-button>
+
+        <p-button icon="pi pi-shopping-bag" [badge]="'0'" severity="secondary" [rounded]="true">
+        </p-button>
+
+      </div>
+    </ng-template>
+
+  </p-menubar>
+</header>
