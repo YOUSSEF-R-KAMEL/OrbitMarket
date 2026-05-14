@@ -61,8 +61,8 @@ export class BasketService {
       price: item.price,
       quantity: 0,
       pictureUrl: item.pictureUrl,
-      brandName: item.productBrand,
-      typeName: item.productType
+      brandName: item.brandName,
+      typeName: item.typeName
     };
   }
 

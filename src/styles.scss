@@ -22,8 +22,7 @@ body {
   padding: 0;
   min-height: 100%;
   font-family: var(--font-family);
-  color: #111827;
-
+  color: white;
   font-optical-sizing: auto;
   font-style: normal;
   font-weight: 400;
@@ -102,5 +101,28 @@ select {
 @media screen and (min-width: 1400px) {
   .container {
     max-width: 1320px;
+  }
+}
+
+.object-cover {
+  object-fit: cover;
+}
+
+.title {
+  font-size: 4rem;
+  margin: 3rem 0;
+  position: relative;
+  text-align: center;
+
+  &::after {
+    content: '';
+    width: 7rem;
+    height: 3px;
+    background-color: #34d399;
+    position: absolute;
+    bottom: -7px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 20px;
   }
 }

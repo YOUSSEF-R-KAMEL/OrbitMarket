@@ -19,7 +19,7 @@ import { CarouselModule } from 'primeng/carousel';
   templateUrl: './home.html',
   styleUrls: ['./home.scss']
 })
-export class HomeComponent {
+export class Home {
   categories = [
     {
       name: 'Shoes',

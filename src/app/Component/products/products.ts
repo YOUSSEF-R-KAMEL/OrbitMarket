@@ -1,44 +1,50 @@
 import { Component, OnInit, signal, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { ButtonModule } from 'primeng/button';
 import { CardModule } from 'primeng/card';
-import { IProduct } from '../../core/models/IProduct';
+
+import { IProduct, IProductRes } from '../../core/models/IProduct';
 import { BasketService } from '../../core/services/basket/basket';
+import { ProductsService } from '../../core/services/products/Products.service';
+import { Router } from '@angular/router';
 
 @Component({
-  selector: 'app-shop',
+  selector: 'app-products',
   standalone: true,
   imports: [
     CommonModule,
-    HttpClientModule,
     ButtonModule,
     CardModule
   ],
-  templateUrl: './shop.html',
-  styleUrls: ['./shop.scss']
+  templateUrl: './products.html',
+  styleUrls: ['./products.scss']
 })
-export class ShopComponent implements OnInit {
-  private http = inject(HttpClient);
+export class Products implements OnInit {
+
   private basketService = inject(BasketService);
+  private productsService = inject(ProductsService);
+  private router = inject(Router);
 
   products = signal<IProduct[]>([]);
-  baseUrl = 'https://localhost:7147/api/';
 
   ngOnInit(): void {
     this.getProducts();
   }
 
   getProducts() {
-    this.http.get<any>(this.baseUrl + 'products').subscribe({
-      next: (res) => {
-        const data = Array.isArray(res?.data) ? res.data : [];
-        this.products.set(data);
+    this.productsService.getProducts().subscribe({
+      next: (res: IProductRes) => {
+        this.products.set(res.data);
       },
-      error: () => {
+      error: (err) => {
+        console.log(err);
         this.products.set([]);
       }
     });
+  }
+
+  goToDetails(id: number) {
+    this.router.navigate(['/products', id]);
   }
 
   addToCart(product: IProduct) {

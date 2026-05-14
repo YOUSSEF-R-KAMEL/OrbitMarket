@@ -6,28 +6,23 @@ import { provideAnimationsAsync } from '@angular/platform-browser/animations/asy
 import { MessageService, ConfirmationService } from 'primeng/api';
 import { providePrimeNG } from 'primeng/config';
 
-import Aura from '@primeng/themes/aura'; 
+import Aura from '@primeng/themes/aura';
 
 import { routes } from './app.routes';
-import { jwtInterceptor } from './core/Interceptor/jwt-interceptor-interceptor';
+import { jwtInterceptor } from './core/Interceptor/JWTInterceptor/jwt-interceptor';
+import { apiInterceptor } from './core/Interceptor/ApiInterceptor/api-interceptor';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideRouter(routes),
-
+    provideHttpClient(withInterceptors([apiInterceptor, jwtInterceptor])),
+    provideAnimationsAsync(),
     providePrimeNG({
       theme: {
-        preset: Aura
-      }
+        preset: Aura,
+      },
     }),
-
-    provideHttpClient(
-      withInterceptors([jwtInterceptor])
-    ),
-
-    provideAnimationsAsync(),
-
     MessageService,
-    ConfirmationService
-  ]
+    ConfirmationService,
+  ],
 };

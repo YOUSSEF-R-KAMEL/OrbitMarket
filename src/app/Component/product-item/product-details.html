@@ -1,0 +1,30 @@
+<h2 class="title">Products Details</h2>
+
+<div *ngIf="product() as p" class="grid p-4 text-white">
+  <div class="col-12 md:col-6">
+    <img
+      [src]="p.pictureUrl"
+      [alt]="p.name"
+      class="w-full h-25rem object-cover border-round"
+    />
+  </div>
+
+  <div class="col-12 md:col-6 flex flex-column justify-content-center">
+    <h1 class="text-3xl mb-3">{{ p.name }}</h1>
+    <p class="text-600 mb-3">{{ p.description }}</p>
+    <div class="mb-2">
+      <b>Brand:</b> {{ p.brandName }}
+    </div>
+    <div class="mb-2">
+      <b>Type:</b> {{ p.typeName }}
+    </div>
+    <div class="text-2xl text-primary font-bold mb-4">
+      {{ p.price | currency }}
+    </div>
+    <p-button label="Add to Cart" icon="pi pi-shopping-cart"></p-button>
+  </div>
+</div>
+
+<div *ngIf="!product()" class="text-center p-5">
+  <i class="pi pi-spin pi-spinner text-3xl"></i>
+</div>

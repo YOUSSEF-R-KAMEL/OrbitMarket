@@ -22,7 +22,7 @@ import { IBasketItem } from '../../core/models/IBasket';
   templateUrl: './basket.html',
   styleUrls: ['./basket.scss']
 })
-export class BasketComponent implements OnInit {
+export class Basket implements OnInit {
 
   constructor(public basketService: BasketService) {}
 

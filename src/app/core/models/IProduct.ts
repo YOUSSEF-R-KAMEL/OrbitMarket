@@ -4,6 +4,13 @@ export interface IProduct {
   description: string;
   price: number;
   pictureUrl: string;
-  productType: string;
-  productBrand: string;
+  brandName: string;
+  typeName: string;
+}
+
+export interface IProductRes {
+  pageIndex: number;
+  pageSize: number;
+  totalCount: number;
+  data: IProduct[];
 }

@@ -1,11 +1,11 @@
 import { TestBed } from '@angular/core/testing';
 import { HttpInterceptorFn } from '@angular/common/http';
+import { apiInterceptor } from './api-interceptor';
 
-import { jwtInterceptorInterceptor } from './jwt-interceptor-interceptor';
 
-describe('jwtInterceptorInterceptor', () => {
-  const interceptor: HttpInterceptorFn = (req, next) => 
-    TestBed.runInInjectionContext(() => jwtInterceptorInterceptor(req, next));
+describe('apiInterceptor', () => {
+  const interceptor: HttpInterceptorFn = (req, next) =>
+    TestBed.runInInjectionContext(() => apiInterceptor(req, next));
 
   beforeEach(() => {
     TestBed.configureTestingModule({});

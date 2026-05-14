@@ -16,7 +16,7 @@ import { ButtonModule } from 'primeng/button';
 export class Navbar {
   navItems = [
     { label: 'Home', icon: 'pi pi-home', routerLink: '/' },
-    { label: 'Shop', icon: 'pi pi-shopping-bag', routerLink: '/shop' },
+    { label: 'Products', icon: 'pi pi-shopping-bag', routerLink: '/products' },
     { label: 'Basket', icon: 'pi pi-shopping-cart', routerLink: '/basket' },
     { label: 'Checkout', icon: 'pi pi-credit-card', routerLink: '/checkout' },
   ];
